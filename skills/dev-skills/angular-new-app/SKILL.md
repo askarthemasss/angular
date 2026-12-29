@@ -18,17 +18,17 @@ When creating a new Angular application for a user, always follow the following 
    - on `*nix` systems `which ng`
    - on Windows systems `where ng`, if powershell `gcm ng`
 
-   If it is present, skip to step 2, if not, ask the user if they'd like to install it globally for the user with the following command:
-
-   `npm install -g @angular/cli`
+   If a compatible CLI is installed, check its version with `ng version`. Otherwise, choose the CLI release that matches the intended Angular version. A global installation is not required: the package-qualified command in step 2 can run the chosen CLI temporarily. Ask before downloading or installing the CLI when approval is required.
 
    _IMPORTANT_: There are best practices available for building outstanding Angular applications via the MCP server that is bundled with the Angular CLI. Available through `ng mcp` and the `get_best_practices`.
 
 2. **Create the new application**: To create the application either suggest a name based on the user prompt or ask the user the name of the application. Create the application with the following command:
 
-   `npx ng new <app-name> [list of flags based on the description of the app] --interactive=false --ai-config=[agents, claude, copilot, cursor, gemini, jetbrains, none, windsurf]`
+   `npx @angular/cli@<version> new <app-name> [list of flags based on the description of the app] --interactive=false --ai-config=<supported-config>`
 
-   _Important_: Prefer agent for `--ai-config`, or use the option that best suits the environment, for example if the user is using Gemini, use `--ai-config=gemini`.
+   Replace `<version>` with the chosen CLI release. If a compatible CLI is already available on the path, `ng new` works too. Do not use `npx ng new` to bootstrap from an empty directory: without an Angular CLI executable, npm may resolve the unrelated `ng` package.
+
+   _Important_: Check the available `--ai-config` values with `npx @angular/cli@<version> new --help` (or `ng new --help` for the installed CLI). The allowed values vary by release. Choose the supported value for the user's agent, such as `gemini-cli` or `open-ai-codex` when available, or `none` if no configuration is needed.
 
    Load the contents of that AI configuration into memory so that you can refer to it when generating code for the user. This will help you generate code that is consistent with modern Angular best practices.
 
